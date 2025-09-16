@@ -14,7 +14,7 @@ namespace AcademicoAppV1
 
         private void LimparCampos()
         {
-            foreach (var control in this.Controls)
+            foreach (var control in tabPageCadastro.Controls)
             {
                 if (control is MaterialTextBoxEdit textBox)
                     textBox.Clear();
