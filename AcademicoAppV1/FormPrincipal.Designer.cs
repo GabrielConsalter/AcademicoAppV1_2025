@@ -44,10 +44,12 @@
             // 
             // menuStrip1
             // 
+            menuStrip1.ImageScalingSize = new Size(20, 20);
             menuStrip1.Items.AddRange(new ToolStripItem[] { cadastrosToolStripMenuItem, relatóriosToolStripMenuItem, ajudaToolStripMenuItem });
-            menuStrip1.Location = new Point(3, 64);
+            menuStrip1.Location = new Point(3, 85);
             menuStrip1.Name = "menuStrip1";
-            menuStrip1.Size = new Size(794, 24);
+            menuStrip1.Padding = new Padding(7, 3, 0, 3);
+            menuStrip1.Size = new Size(908, 30);
             menuStrip1.TabIndex = 1;
             menuStrip1.Text = "menuStrip1";
             // 
@@ -55,72 +57,75 @@
             // 
             cadastrosToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { cursosToolStripMenuItem, toolStripMenuItem1, alunosToolStripMenuItem, professoresToolStripMenuItem });
             cadastrosToolStripMenuItem.Name = "cadastrosToolStripMenuItem";
-            cadastrosToolStripMenuItem.Size = new Size(71, 20);
+            cadastrosToolStripMenuItem.Size = new Size(88, 24);
             cadastrosToolStripMenuItem.Text = "Cadastros";
             // 
             // cursosToolStripMenuItem
             // 
             cursosToolStripMenuItem.Name = "cursosToolStripMenuItem";
-            cursosToolStripMenuItem.Size = new Size(180, 22);
+            cursosToolStripMenuItem.Size = new Size(167, 26);
             cursosToolStripMenuItem.Text = "Cursos";
             // 
             // toolStripMenuItem1
             // 
             toolStripMenuItem1.Name = "toolStripMenuItem1";
-            toolStripMenuItem1.Size = new Size(177, 6);
+            toolStripMenuItem1.Size = new Size(164, 6);
             // 
             // alunosToolStripMenuItem
             // 
             alunosToolStripMenuItem.Name = "alunosToolStripMenuItem";
-            alunosToolStripMenuItem.Size = new Size(180, 22);
+            alunosToolStripMenuItem.Size = new Size(167, 26);
             alunosToolStripMenuItem.Text = "Alunos";
             alunosToolStripMenuItem.Click += alunosToolStripMenuItem_Click;
             // 
             // professoresToolStripMenuItem
             // 
             professoresToolStripMenuItem.Name = "professoresToolStripMenuItem";
-            professoresToolStripMenuItem.Size = new Size(180, 22);
+            professoresToolStripMenuItem.Size = new Size(167, 26);
             professoresToolStripMenuItem.Text = "Professores";
             // 
             // relatóriosToolStripMenuItem
             // 
             relatóriosToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { alunosToolStripMenuItem1, matrículaToolStripMenuItem });
             relatóriosToolStripMenuItem.Name = "relatóriosToolStripMenuItem";
-            relatóriosToolStripMenuItem.Size = new Size(71, 20);
+            relatóriosToolStripMenuItem.Size = new Size(90, 24);
             relatóriosToolStripMenuItem.Text = "Relatórios";
             // 
             // alunosToolStripMenuItem1
             // 
             alunosToolStripMenuItem1.Name = "alunosToolStripMenuItem1";
-            alunosToolStripMenuItem1.Size = new Size(180, 22);
+            alunosToolStripMenuItem1.Size = new Size(154, 26);
             alunosToolStripMenuItem1.Text = "Alunos";
             // 
             // matrículaToolStripMenuItem
             // 
             matrículaToolStripMenuItem.Name = "matrículaToolStripMenuItem";
-            matrículaToolStripMenuItem.Size = new Size(180, 22);
+            matrículaToolStripMenuItem.Size = new Size(154, 26);
             matrículaToolStripMenuItem.Text = "Matrícula";
             // 
             // ajudaToolStripMenuItem
             // 
             ajudaToolStripMenuItem.Name = "ajudaToolStripMenuItem";
-            ajudaToolStripMenuItem.Size = new Size(50, 20);
+            ajudaToolStripMenuItem.Size = new Size(62, 24);
             ajudaToolStripMenuItem.Text = "Ajuda";
             // 
             // FormPrincipal
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackgroundImage = Properties.Resources.logo;
             BackgroundImageLayout = ImageLayout.Center;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(914, 600);
             Controls.Add(menuStrip1);
             Icon = (Icon)resources.GetObject("$this.Icon");
             IsMdiContainer = true;
             MainMenuStrip = menuStrip1;
+            Margin = new Padding(3, 4, 3, 4);
             Name = "FormPrincipal";
+            Padding = new Padding(3, 85, 3, 4);
             Text = "IFSP - Sistema de Gerenciamento Acadêmico";
             WindowState = FormWindowState.Maximized;
+            FormClosing += FormPrincipal_FormClosing;
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
             ResumeLayout(false);
