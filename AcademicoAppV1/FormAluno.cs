@@ -9,6 +9,7 @@ namespace AcademicoAppV1
         string alunosFileName = "alunos.txt";
         bool isEditMode = false;
         int indexSelecionado = 0;
+
         #endregion
 
         #region Metodos
@@ -60,13 +61,13 @@ namespace AcademicoAppV1
             {
                 error += "Matrícula deve ser informada!\n";
             }
-            if (string.IsNullOrEmpty(txtNome.Text))
-            {
-                error += "Nome deve ser informado!\n";
-            }
             if (string.IsNullOrEmpty(txtDataNascimento.Text))
             {
                 error += "Data de Nascimento deve ser informada!\n";
+            }
+            if (string.IsNullOrEmpty(txtNome.Text))
+            {
+                error += "Nome deve ser informado!\n";
             }
             if (!DateTime.TryParse(txtDataNascimento.Text, out _))
             {
@@ -102,6 +103,74 @@ namespace AcademicoAppV1
                 return true;
             }
         }
+
+        private void CarregaListView()
+        {
+            Cursor.Current = Cursors.WaitCursor;
+            listViewConsulta.Columns.Clear();
+            listViewConsulta.Items.Clear();
+            listViewConsulta.Columns.Add("Matricula");
+            listViewConsulta.Columns.Add("Data Nascimento");
+            listViewConsulta.Columns.Add("Nome");
+            listViewConsulta.Columns.Add("Endereço");
+            listViewConsulta.Columns.Add("Bairro");
+            listViewConsulta.Columns.Add("Cidade");
+            listViewConsulta.Columns.Add("Estado");
+            listViewConsulta.Columns.Add("Senha");
+            var fileLines = File.ReadAllLines(alunosFileName);
+            listViewConsulta.AutoResizeColumns(ColumnHeaderAutoResizeStyle.HeaderSize);
+
+            foreach (var line in fileLines)
+            {
+                var campos = line.Split(';');
+                listViewConsulta.Items.Add(new ListViewItem(campos));
+            }
+            Cursor.Current = Cursors.Default;
+        }
+
+        private void Editar()
+        {
+            if (listViewConsulta.SelectedIndices.Count > 0)
+            {
+                isEditMode = true;
+                indexSelecionado = listViewConsulta.SelectedIndices[0];
+                var item = listViewConsulta.SelectedItems[0];
+                txtMatricula.Text = item.SubItems[0].Text;
+                txtDataNascimento.Text = item.SubItems[1].Text;
+                txtNome.Text = item.SubItems[2].Text;
+                txtEndereco.Text = item.SubItems[3].Text;
+                txtBairro.Text = item.SubItems[4].Text;
+                txtCidade.Text = item.SubItems[5].Text;
+                cboEstado.Text = item.SubItems[6].Text;
+                txtSenha.Text = item.SubItems[7].Text;
+                tabControlCadastro.SelectedIndex = 0;
+                txtMatricula.Focus();
+            }
+            else
+            {
+                MessageBox.Show("Selecione um registro para editar!", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private void Excluir()
+        {
+            if (listViewConsulta.SelectedIndices.Count > 0)
+            {
+                var indexSelecionado = listViewConsulta.SelectedIndices[0];
+                if (MessageBox.Show("Deseja realmente excluir o registro selecionado?", "Atenção",
+                    MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                {
+                    var fileLines = File.ReadAllLines(alunosFileName).ToList();
+                    fileLines.RemoveAt(indexSelecionado);
+                    File.WriteAllLines(alunosFileName, fileLines);
+                    CarregaListView();
+                }
+            }
+            else
+            {
+                MessageBox.Show("Selecione um registro para excluir!", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
         #endregion
 
         #region Eventos
@@ -124,11 +193,28 @@ namespace AcademicoAppV1
         }
         private void btnSalvar_Click(object sender, EventArgs e)
         {
-            if(ValidaFormulario())
+            if (ValidaFormulario())
             {
                 Salvar();
                 tabControlCadastro.SelectedIndex = 1;
             }
+        }
+        private void tabPageConsulta_Enter(object sender, EventArgs e)
+        {
+            CarregaListView();
+        }
+
+        private void btnEditar_Click(object sender, EventArgs e)
+        {
+            Editar();
+        }
+        private void listViewConsulta_MouseDoubleClick(object sender, MouseEventArgs e)
+        {
+            Editar();
+        }
+        private void btnExcluir_Click(object sender, EventArgs e)
+        {
+            Excluir();
         }
         #endregion
     }
